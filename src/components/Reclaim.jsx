@@ -201,9 +201,11 @@ function FeedPhone({ progress, platform, size, image, z, ...motion }) {
 }
 
 function ChaosFloater({ progress, type, platform, ...motion }) {
+  const floaterStyle = { zIndex: 10 };
+
   if (type === 'notification') {
     return (
-      <ScrollItem progress={progress} {...motion}>
+      <ScrollItem progress={progress} {...motion} style={floaterStyle}>
         <div className="flex w-44 items-center gap-2.5 rounded-2xl border border-white/12 bg-charcoal/95 px-3 py-2.5 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.65)]">
           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white/40">
             <PlatformGlyph platform={platform} className="h-4 w-4" />
@@ -220,7 +222,7 @@ function ChaosFloater({ progress, type, platform, ...motion }) {
 
   if (type === 'bell') {
     return (
-      <ScrollItem progress={progress} {...motion}>
+      <ScrollItem progress={progress} {...motion} style={floaterStyle}>
         <div className="relative flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-charcoal/90 text-white/35 shadow-[0_12px_30px_-10px_rgba(0,0,0,0.6)]">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
             <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0" />
@@ -233,7 +235,7 @@ function ChaosFloater({ progress, type, platform, ...motion }) {
 
   if (type === 'heart') {
     return (
-      <ScrollItem progress={progress} {...motion}>
+      <ScrollItem progress={progress} {...motion} style={floaterStyle}>
         <div className="flex h-9 w-9 items-center justify-center rounded-full border border-white/12 bg-charcoal/90 text-white/30 shadow-[0_10px_24px_-10px_rgba(0,0,0,0.55)]">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
@@ -245,7 +247,7 @@ function ChaosFloater({ progress, type, platform, ...motion }) {
 
   if (type === 'mention') {
     return (
-      <ScrollItem progress={progress} {...motion}>
+      <ScrollItem progress={progress} {...motion} style={floaterStyle}>
         <div className="flex h-8 w-28 items-center gap-2 rounded-full border border-white/12 bg-charcoal/90 px-3 shadow-[0_10px_24px_-10px_rgba(0,0,0,0.55)]">
           <span className="h-4 w-4 shrink-0 rounded-full border border-white/10 bg-white/5" />
           <Skel className="h-1 flex-1" />
@@ -256,7 +258,7 @@ function ChaosFloater({ progress, type, platform, ...motion }) {
 
   if (type === 'live') {
     return (
-      <ScrollItem progress={progress} {...motion}>
+      <ScrollItem progress={progress} {...motion} style={floaterStyle}>
         <div className="flex h-7 w-16 items-center justify-center gap-1.5 rounded-md border border-white/12 bg-charcoal/90">
           <span className="h-1.5 w-1.5 rounded-full bg-white/25" />
           <Skel className="h-1 w-8" />
@@ -267,7 +269,7 @@ function ChaosFloater({ progress, type, platform, ...motion }) {
 
   if (type === 'pill') {
     return (
-      <ScrollItem progress={progress} {...motion}>
+      <ScrollItem progress={progress} {...motion} style={floaterStyle}>
         <div className="flex h-7 w-20 items-center justify-center rounded-full border border-white/10 bg-charcoal/85 px-2">
           <Skel className="h-1 w-full" />
         </div>
@@ -277,7 +279,7 @@ function ChaosFloater({ progress, type, platform, ...motion }) {
 
   if (type === 'badge') {
     return (
-      <ScrollItem progress={progress} {...motion}>
+      <ScrollItem progress={progress} {...motion} style={floaterStyle}>
         <div className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-white/12 bg-charcoal/95 shadow-[0_14px_32px_-12px_rgba(0,0,0,0.6)]">
           <Skel className="h-1 w-4" />
           <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-white/20" />

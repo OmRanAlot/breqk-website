@@ -10,7 +10,6 @@ import {
 } from 'framer-motion';
 import Reveal from './components/motion/Reveal';
 import Parallax from './components/motion/Parallax';
-import Navbar from './components/Navbar';
 import Reclaim from './components/Reclaim';
 import StatsBand from './components/StatsBand';
 import PhoneShowcase from './components/PhoneShowcase';
@@ -337,8 +336,6 @@ export default function App() {
     <LazyMotion features={domAnimation} strict>
       <MotionConfig reducedMotion="user">
         <div className="grain relative min-h-screen">
-          <Navbar heroRef={heroRef} />
-
           {/* ─────────────────── HERO — parallax scrollytelling ─────────────────── */}
           <Reclaim ref={heroRef} />
 
