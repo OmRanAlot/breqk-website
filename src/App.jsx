@@ -7,14 +7,13 @@ import {
   useReducedMotion,
   useMotionValue,
   useSpring,
-  useScroll,
-  useTransform,
 } from 'framer-motion';
 import Reveal from './components/motion/Reveal';
 import Parallax from './components/motion/Parallax';
 import Navbar from './components/Navbar';
 import Reclaim from './components/Reclaim';
 import StatsBand from './components/StatsBand';
+import PhoneShowcase from './components/PhoneShowcase';
 import { FEATURES } from './config';
 
 /* ════════════════════════════════════════════════════════════════════════
@@ -44,8 +43,8 @@ const CONFIG = {
   // Example: 'https://formspree.io/f/xxxxxxx'
   waitlistEndpoint: '',
 
-  githubUrl: '#',          // e.g. 'https://github.com/you/breqk'
-  contactEmail: 'hello@breqk.app',
+  githubUrl: '#',          // e.g. 'https://github.com/you/Break'
+  contactEmail: 'hello@Break.app',
   twitterUrl: '#',
   tiktokUrl: '#',
 };
@@ -195,7 +194,7 @@ function Waitlist({ id }) {
           <Icon d={icons.check} size={18} />
         </span>
         <p className="text-sm text-charcoal">
-          You're on the list. We'll email you the moment Breqk drops.
+          You're on the list. We'll email you the moment Break drops.
         </p>
       </div>
     );
@@ -258,13 +257,7 @@ const PLATFORMS = [
 
 export default function App() {
   const heroRef = useRef(null);
-  const introRef = useRef(null);
   const prefersReduced = useReducedMotion();
-  const { scrollYProgress: introEnter } = useScroll({
-    target: introRef,
-    offset: ['start end', 'start 0.42'],
-  });
-  const introY = useTransform(introEnter, [0, 1], [120, 0]);
 
   const features = [
     {
@@ -303,12 +296,12 @@ export default function App() {
     {
       n: '01',
       title: 'Install the app',
-      body: 'Sideload the APK and open Breqk. No account, no sign-up, nothing to configure first.',
+      body: 'Sideload the APK and open Break. No account, no sign-up, nothing to configure first.',
     },
     {
       n: '02',
       title: 'Grant one permission',
-      body: 'Flip on Accessibility access so Breqk can spot Reels and Shorts. Everything stays on your device.',
+      body: 'Flip on Accessibility access so Break can spot Reels and Shorts. Everything stays on your device.',
     },
     {
       n: '03',
@@ -319,20 +312,20 @@ export default function App() {
 
   const faqs = [
     {
-      q: 'Is Breqk really free / private?',
-      a: 'Breqk runs entirely on your device. There’s no data collection and nothing is transmitted to a server — your usage stats and settings never leave your phone.',
+      q: 'Is Break really free / private?',
+      a: 'Break runs entirely on your device. There’s no data collection and nothing is transmitted to a server — your usage stats and settings never leave your phone.',
     },
     {
       q: 'Why does it need Accessibility access?',
-      a: 'That permission lets Breqk read which screen is in the foreground so it can tell a Reel apart from a DM, and surgically intervene on short-form feeds without blocking the whole app.',
+      a: 'That permission lets Break read which screen is in the foreground so it can tell a Reel apart from a DM, and surgically intervene on short-form feeds without blocking the whole app.',
     },
     {
       q: 'Does it block the entire app?',
-      a: 'No — that’s the point. A VPN or DNS blocker nukes all of Instagram. Breqk inspects the screen and only steps in on Reels, Shorts, and endless feeds, so messaging and posts still work.',
+      a: 'No — that’s the point. A VPN or DNS blocker nukes all of Instagram. Break inspects the screen and only steps in on Reels, Shorts, and endless feeds, so messaging and posts still work.',
     },
     {
       q: 'iPhone?',
-      a: 'Not yet. Breqk is Android-only for now because it relies on Android’s Accessibility and Usage Stats APIs. Join the waitlist and we’ll tell you if an iOS version lands.',
+      a: 'Not yet. Break is Android-only for now because it relies on Android’s Accessibility and Usage Stats APIs. Join the waitlist and we’ll tell you if an iOS version lands.',
     },
     {
       q: 'How do I install an APK?',
@@ -349,95 +342,8 @@ export default function App() {
           {/* ─────────────────── HERO — parallax scrollytelling ─────────────────── */}
           <Reclaim ref={heroRef} />
 
-          {/* ─────────────────────────── INTRO ─────────────────────────── */}
-          <m.section
-            ref={introRef}
-            id="intro"
-            style={{ y: prefersReduced ? undefined : introY }}
-            className="relative z-20 -mt-[38vh] mx-auto max-w-6xl overflow-visible bg-bg px-6 pb-10 pt-10 before:pointer-events-none before:absolute before:inset-x-0 before:-top-20 before:h-20 before:bg-gradient-to-b before:from-transparent before:to-bg md:-mt-[42vh] md:pt-14"
-          >
-            <div className="grid items-center gap-12 overflow-visible lg:grid-cols-[1.05fr_0.95fr]">
-              {/* Left: copy + form */}
-              <Reveal delay={0.05}>
-                <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-sage" />
-                  <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
-                    Android · No sign-up · 100% on-device
-                  </span>
-                </div>
-
-                <h1 className="font-display text-5xl font-light leading-[1.02] tracking-tight text-charcoal sm:text-6xl md:text-7xl">
-                  Take a{' '}
-                  <span className="relative whitespace-nowrap italic">
-                    breqk
-                    <svg
-                      className="absolute -bottom-1 left-0 w-full text-sage"
-                      viewBox="0 0 200 12"
-                      fill="none"
-                      preserveAspectRatio="none"
-                    >
-                      <path
-                        d="M2 8C40 3 80 3 120 6s60 4 78 1"
-                        stroke="currentColor"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                  </span>
-                  .
-                </h1>
-
-                <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">
-                  A quiet pause between you and the infinite feed. Breqk interrupts
-                  mindless scrolling on Instagram, YouTube, TikTok and more —{' '}
-                  <span className="text-charcoal">native, instant, and entirely yours.</span>
-                </p>
-
-                <div className="mt-8 max-w-md">
-                  <Waitlist id="waitlist-hero" />
-                </div>
-
-                {/* trust row */}
-                <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted">
-                  {['Works the second you install', 'No accounts, ever', 'Deeply configurable'].map(
-                    (t) => (
-                      <span key={t} className="inline-flex items-center gap-1.5">
-                        <Icon d={icons.check} size={15} />
-                        {t}
-                      </span>
-                    )
-                  )}
-                </div>
-              </Reveal>
-
-              {/* Right: breathing ring overlay mock — tilts on pointer */}
-              <Reveal delay={0.2} className="flex justify-center overflow-visible">
-                <TiltCard className="relative w-full max-w-[300px]">
-                  <div className="rounded-[2.6rem] border-[3px] border-charcoal bg-charcoal p-2.5 shadow-[0_40px_90px_-30px_rgba(26,26,26,0.5)]">
-                    <div className="relative flex aspect-[9/19.5] flex-col items-center justify-between overflow-visible rounded-[2rem] bg-charcoal py-16">
-                      <div className="flex flex-1 items-center justify-center">
-                        <BreathingRing>
-                          <p className="font-display text-2xl font-light leading-snug text-bg">
-                            Is this
-                            <br />
-                            intentional?
-                          </p>
-                        </BreathingRing>
-                      </div>
-                      <div className="w-full space-y-3 px-7">
-                        <div className="rounded-full bg-bg py-3 text-center text-sm font-semibold text-charcoal">
-                          Back to reality
-                        </div>
-                        <div className="rounded-full border border-white/20 py-3 text-center text-sm text-white/50">
-                          Continue (Wait 3s)
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </TiltCard>
-              </Reveal>
-            </div>
-          </m.section>
+          {/* ─── HERO + PHONE SHOWCASE — combined sticky scrollytelling ─── */}
+          <PhoneShowcase />
 
           {/* ─────────────────────── STATISTICS (below hero) ─────────────────────── */}
           {/* Remove by setting FEATURES.stats = false in src/config.js, or delete
@@ -445,7 +351,7 @@ export default function App() {
           <StatsBand />
 
           {/* ─────────────────────── LOGO / MARQUEE STRIP ─────────────────────── */}
-          <section className="relative z-10 mx-auto max-w-6xl px-6 py-8">
+          {/* <section className="relative z-10 mx-auto max-w-6xl px-6 py-8">
             {!FEATURES.stats && <div className="hairline mb-8" />}
             <div className="group relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
               <m.div
@@ -462,7 +368,7 @@ export default function App() {
               </m.div>
             </div>
             <div className="hairline mt-8" />
-          </section>
+          </section> */}
 
           {/* ─────────────────────────── FEATURES ─────────────────────────── */}
           <section id="features" className="relative z-10 mx-auto max-w-6xl px-6 py-20 md:py-28">
@@ -472,7 +378,7 @@ export default function App() {
                 Friction, exactly where you need it.
               </h2>
               <p className="mt-4 text-lg text-muted">
-                Not a blunt blocker. Breqk reads the screen and steps in only on the
+                Not a blunt blocker. Break reads the screen and steps in only on the
                 feeds that pull you under — leaving the parts you actually came for.
               </p>
             </Reveal>
@@ -527,32 +433,7 @@ export default function App() {
             </div>
           </section>
 
-          {/* ─────────────────────────── SCREENSHOTS ─────────────────────────── */}
-          <section className="relative z-10 mx-auto max-w-6xl overflow-visible px-6 py-20 md:py-28">
-            <Reveal className="mx-auto max-w-2xl text-center">
-              <Eyebrow>See it in action</Eyebrow>
-              <h2 className="mt-3 font-display text-4xl font-light leading-tight tracking-tight md:text-5xl">
-                Minimal by design.
-              </h2>
-              <p className="mt-4 text-lg text-muted">
-                The same calm, intentional feel everywhere — from the dashboard to
-                the moment it catches you mid-scroll.
-              </p>
-            </Reveal>
-
-            <div className="mt-16 grid items-end gap-8 overflow-visible sm:grid-cols-3">
-              <Parallax speed={24} className="sm:mt-10" innerClassName="w-full">
-                <Phone src={IMAGES.screenHome} tag="Home" label="Your day at a glance" />
-              </Parallax>
-              <Parallax speed={-24} innerClassName="w-full">
-                <Phone src={IMAGES.screenOverlay} tag="Pause" label="Is this intentional?" />
-              </Parallax>
-              <Parallax speed={24} className="sm:mt-10" innerClassName="w-full">
-                <Phone src={IMAGES.screenCustomize} tag="Customize" label="Tune every detail" />
-              </Parallax>
-            </div>
-          </section>
-
+         
           {/* ─────────────────────────── FAQ ─────────────────────────── */}
           <section id="faq" className="relative z-10 mx-auto max-w-3xl px-6 py-20 md:py-24">
             <Reveal className="text-center">
@@ -587,7 +468,7 @@ export default function App() {
                   Your attention is worth protecting.
                 </h2>
                 <p className="mx-auto mt-4 max-w-md text-lg text-muted">
-                  Be first to know when Breqk launches on Android.
+                  Be first to know when Break launches on Android.
                 </p>
                 <div className="mx-auto mt-8 max-w-md">
                   <Waitlist id="waitlist" />
@@ -604,8 +485,8 @@ export default function App() {
                   <span className="absolute h-6 w-6 rounded-full border border-charcoal/30" />
                   <span className="h-1 w-1 rounded-full bg-charcoal" />
                 </span>
-                <span className="font-medium tracking-tight">Breqk</span>
-                <span className="ml-2 text-sm text-muted">Take a breqk.</span>
+                <span className="font-medium tracking-tight">Break</span>
+                <span className="ml-2 text-sm text-muted">Take a Break.</span>
               </div>
 
               <div className="flex items-center gap-6 text-sm text-muted">
@@ -621,7 +502,7 @@ export default function App() {
             </div>
             <div className="mx-auto max-w-6xl px-6 pb-8">
               <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-muted/60">
-                © {new Date().getFullYear()} Breqk · Android only · Made for your focus
+                © {new Date().getFullYear()} Break · Android only · Made for your focus
               </p>
             </div>
           </footer>

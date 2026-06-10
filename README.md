@@ -1,6 +1,6 @@
-# Breqk — landing & waitlist site
+# Break — landing & waitlist site
 
-A minimal, single-page React site for **Breqk**, the on-device Android app that
+A minimal, single-page React site for **Break**, the on-device Android app that
 interrupts mindless scrolling. Built with **Vite + React + Tailwind CSS**.
 Matches the app's "Tether" light palette (charcoal on off-white) and recreates
 the signature breathing-ring delay overlay as the hero.
@@ -49,8 +49,8 @@ Phone screenshots look best at a **9:19.5** ratio (e.g. 1080×2340).
 ```js
 const CONFIG = {
   waitlistEndpoint: '',                  // see below
-  githubUrl:        'https://github.com/you/breqk',
-  contactEmail:     'hello@breqk.app',
+  githubUrl:        'https://github.com/you/Break',
+  contactEmail:     'hello@Break.app',
   twitterUrl:       '#',
   tiktokUrl:        '#',
 };
@@ -73,5 +73,5 @@ That's it — submissions will POST `{ "email": "..." }` as JSON.
   `seafoam`, and the `ripple` / `breathe` keyframes).
 
 ## Notes
-- Breqk is **Android-only** for now; the copy says so in several places.
+- Break is **Android-only** for now; the copy says so in several places.
 - Fully responsive, accessible labels on inputs, no tracking scripts.

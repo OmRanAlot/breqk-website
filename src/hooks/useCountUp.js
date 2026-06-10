@@ -9,14 +9,17 @@ import { useInView, useReducedMotion } from 'framer-motion';
  */
 const EASE_OUT = (t) => 1 - Math.pow(1 - t, 3);
 
-export default function useCountUp(target, { duration = 1600, decimals = 0 } = {}) {
+export default function useCountUp(target, { duration = 1600, decimals = 0, active } = {}) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-15% 0px' });
   const prefersReduced = useReducedMotion();
   const [value, setValue] = useState(0);
 
+  // If `active` is provided explicitly, use it; otherwise fall back to inView.
+  const trigger = active !== undefined ? active : inView;
+
   useEffect(() => {
-    if (!inView) return;
+    if (!trigger) return;
 
     if (prefersReduced || target === 0) {
       setValue(target);
@@ -32,7 +35,7 @@ export default function useCountUp(target, { duration = 1600, decimals = 0 } = {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [inView, target, duration, prefersReduced]);
+  }, [trigger, target, duration, prefersReduced]);
 
   const display = value.toLocaleString('en-US', {
     minimumFractionDigits: decimals,

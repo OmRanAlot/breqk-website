@@ -4,7 +4,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Breqk "Tether" light palette (from the app's Home/Customize screens)
+        // Break "Tether" light palette (from the app's Home/Customize screens)
         bg: '#F8F8F6',
         charcoal: '#1A1A1A',
         muted: '#737373',

@@ -33,7 +33,7 @@ export const STATS = [
     label: 'a day the average person reaches for their phone',
   },
   {
-    // Breqk runs fully on-device — no account, nothing transmitted.
+    // Break runs fully on-device — no account, nothing transmitted.
     value: 0,
     label: 'accounts, trackers, or data sent off your phone',
   },

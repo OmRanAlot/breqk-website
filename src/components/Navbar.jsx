@@ -46,7 +46,7 @@ function NavInner() {
           <span className="absolute h-3.5 w-3.5 rounded-full border-[1.5px] border-sage" />
           <span className="h-1 w-1 rounded-full bg-charcoal" />
         </span>
-        <span className="text-lg font-medium tracking-tight">Breqk</span>
+        <span className="text-lg font-medium tracking-tight">Break</span>
       </a>
       <nav className="hidden items-center gap-8 text-sm text-muted md:flex">
         <a href="#intro" className="transition hover:text-charcoal">
